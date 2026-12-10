@@ -1,3 +1,10 @@
+## v2.1.26 - 2026-12-10
+
+- Kill, Loot and Percent fit without scrolling again. Hide Main Icon shares the Text Mode row and keeps the original card height.
+- Hide Main Icon uses a tick box, follows Global until changed, and stores an explicit per-type override when you choose the opposite.
+- Hidden main backgrounds stay hidden during enabled animation in the live nameplates and options preview; count text and task icons remain visible.
+- Selected preview buttons keep SQP's highlight instead of taking another addon's theme colour.
+
 ## v2.1.24 - 2026-11-19
 
 - The options preview refreshes through the framework's timers instead of ones SQP made itself, so they stop when the preview closes.
