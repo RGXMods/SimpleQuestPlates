@@ -691,8 +691,6 @@ function SQP:CreatePreviewSection(parent)
         local previewTypeKey = self.questType or "kill"
         pcall(SQP.UpdateQuestFont, SQP, iconText, iconTextOutline, percentIcon, percentIconOutline, previewTypeKey)
 
-        SQP:ApplyMainIconVisibility(icon, previewTypeKey)
-
         local killTintEnabled = SQPSettings.killTintIcon and SQPSettings.killTintIconColor
         local lootTintEnabled = SQPSettings.lootTintIcon and SQPSettings.lootTintIconColor
         local percentTintEnabled = SQPSettings.percentTintIcon and SQPSettings.percentTintIconColor
@@ -849,13 +847,15 @@ function SQP:CreatePreviewSection(parent)
 
         if self.iconPulse then
             SQP:ApplyPulseDuration(self.iconPulse, SQP:GetAnimationDuration(previewTypeKey, true))
-            if animateMain and mainIconShown then
+            if animateMain and mainIconShown and not SQP:IsMainIconHidden(previewTypeKey) then
                 if not self.iconPulse:IsPlaying() then self.iconPulse:Play() end
             else
                 if self.iconPulse:IsPlaying() then self.iconPulse:Stop() end
                 icon:SetAlpha(1)
             end
         end
+        -- Project visibility after the pulse's idle path restores alpha.
+        SQP:ApplyMainIconVisibility(icon, previewTypeKey)
 
         if self.percentPulse then
             SQP:ApplyPulseDuration(self.percentPulse, SQP:GetAnimationDuration("percent", false))

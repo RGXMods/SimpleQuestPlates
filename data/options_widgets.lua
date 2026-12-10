@@ -314,11 +314,6 @@ function SQP:CreateDisplayStyleSection(parent, typeKey, activatePreviewFn, yOffs
 
     local visibilityKey = typeKey and (typeKey .. "HideMainIcon")
     local visibility
-    local function IsMainIconHidden()
-        local hidden = SQPSettings[visibilityKey]
-        if hidden == nil then hidden = SQPSettings.hideMainIcon end
-        return hidden == true
-    end
     local function UpdateStyleButtons()
         local dd = SQP.optionControls[settingKey .. "StyleDropdown"]
         if dd and type(dd.SetValue) == "function" then
@@ -328,7 +323,7 @@ function SQP:CreateDisplayStyleSection(parent, typeKey, activatePreviewFn, yOffs
         if box and type(box.SetChecked) == "function" then
             box:SetChecked(IsTextMode())
         end
-        if visibility then visibility.checkbox:SetChecked(IsMainIconHidden()) end
+        if visibility then visibility.checkbox:SetChecked(SQP:IsMainIconHidden(typeKey)) end
     end
 
     local function BroadcastStyleUpdate()
@@ -399,7 +394,6 @@ function SQP:CreateDisplayStyleSection(parent, typeKey, activatePreviewFn, yOffs
         visibility = self:CreateStyledCheckbox(parent, "Hide Main Icon")
         visibility:SetPoint("TOPLEFT", textFrame, "TOPRIGHT", 8, 0)
         visibility:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -8, opts.textRowY or yOffset)
-        visibility.checkbox:SetChecked(IsMainIconHidden())
         self.optionControls[visibilityKey] = visibility.checkbox
         visibility.checkbox:SetScript("OnClick", function(box)
             local hidden = box:GetChecked() and true or false
