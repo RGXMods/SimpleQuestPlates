@@ -20,7 +20,7 @@ function SQP:CreatePreviewSection(parent)
     -- drawn with the client's verified Classic nameplate constants.
     -- Reserve a 30px strip at the bottom of the banner for the type buttons:
     -- the preview frame must clear it by that amount, not sit inside it.
-    local BUTTON_STRIP = 30
+    local BUTTON_STRIP = 38
     local previewFrame = CreateFrame("Frame", nil, parent, "BackdropTemplate")
     previewFrame:SetPoint("TOPLEFT",  parent, "TOPLEFT",  14, -3)
     previewFrame:SetPoint("TOPRIGHT", parent, "TOPRIGHT", -14, -3)
@@ -31,18 +31,15 @@ function SQP:CreatePreviewSection(parent)
     previewFrame:SetBackdrop(nil)
 
     -- Type-switcher buttons (compact row, centered)
-    local killTypeBtn = self:CreateStyledButton(previewFrame, "Kill", 46, 16)
-    local lootTypeBtn = self:CreateStyledButton(previewFrame, "Loot", 46, 16)
-    local pctTypeBtn  = self:CreateStyledButton(previewFrame, "%",   28, 16)
+    local killTypeBtn = self:CreateStyledButton(previewFrame, "Kill", 46, 20)
+    local lootTypeBtn = self:CreateStyledButton(previewFrame, "Loot", 46, 20)
+    local pctTypeBtn  = self:CreateStyledButton(previewFrame, "%",   28, 20)
     -- Mirror the framework tab row's gap below the divider, using its actual
     -- divider region rather than this preview's inset bottom edge.
-    local divider = parent.divider
-    local dividerGap = parent.dividerGap or 10
-    if divider then
-        killTypeBtn:SetPoint("BOTTOMLEFT", divider, "TOP", -62, dividerGap)
-    else
-        killTypeBtn:SetPoint("BOTTOMLEFT", parent, "BOTTOM", -62, dividerGap + 2)
-    end
+    -- Keep the type buttons inside the banner strip, above the tab row.
+    -- Anchoring to the tab divider put them underneath the tab chrome on
+    -- Classic clients, clipping the labels.
+    killTypeBtn:SetPoint("BOTTOMLEFT", previewFrame, "BOTTOMLEFT", 8, -20)
     lootTypeBtn:SetPoint("LEFT", killTypeBtn, "RIGHT", 4, 0)
     pctTypeBtn:SetPoint("LEFT",  lootTypeBtn, "RIGHT", 4, 0)
 
