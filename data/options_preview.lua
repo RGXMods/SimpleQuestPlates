@@ -37,7 +37,7 @@ function SQP:CreatePreviewSection(parent)
     -- Mirror the framework tab row's gap below the divider, using its actual
     -- divider region rather than this preview's inset bottom edge.
     local divider = parent.divider
-    local dividerGap = parent.dividerGap or 30
+    local dividerGap = math.max(parent.dividerGap or 0, 30)
     if divider then
         killTypeBtn:SetPoint("BOTTOMLEFT", divider, "TOP", -62, dividerGap)
     else
