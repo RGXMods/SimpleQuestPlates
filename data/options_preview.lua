@@ -36,13 +36,10 @@ function SQP:CreatePreviewSection(parent)
     local pctTypeBtn  = self:CreateStyledButton(previewFrame, "%",   28, 20)
     -- Mirror the framework tab row's gap below the divider, using its actual
     -- divider region rather than this preview's inset bottom edge.
-    local divider = parent.divider
-    local dividerGap = math.max(parent.dividerGap or 0, 30)
-    if divider then
-        killTypeBtn:SetPoint("BOTTOMLEFT", divider, "TOP", -62, dividerGap)
-    else
-        killTypeBtn:SetPoint("BOTTOMLEFT", parent, "BOTTOM", -62, dividerGap + 2)
-    end
+    -- Keep the type buttons inside the banner strip, above the tab row.
+    -- Anchoring to the tab divider put them underneath the tab chrome on
+    -- Classic clients, clipping the labels.
+    killTypeBtn:SetPoint("BOTTOMLEFT", previewFrame, "BOTTOMLEFT", 8, -20)
     lootTypeBtn:SetPoint("LEFT", killTypeBtn, "RIGHT", 4, 0)
     pctTypeBtn:SetPoint("LEFT",  lootTypeBtn, "RIGHT", 4, 0)
 
