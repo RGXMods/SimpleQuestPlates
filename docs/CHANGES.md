@@ -1,3 +1,10 @@
+# v2.2.0 - 2026-12-10 — one package for Retail, Forever and Classic
+
+- `SimpleQuestPlates.toc` now advertises Retail, Forever, Classic Era, Anniversary/TBC and Mists.
+- Forever and Classic saved data migrate into `SQPSettings` once, only on an install that has never written its own settings.
+- The shared runtime gates client differences through `data/compat.lua` and `data/compat_mop.lua`.
+- Added a consolidated-flavor contract test.
+
 ## v2.1.26 - 2026-12-10
 
 - Kill, Loot and Percent fit without scrolling again. Hide Main Icon shares the Text Mode row and keeps the original card height.
