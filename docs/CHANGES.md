@@ -1,3 +1,8 @@
+# v2.2.2 - 2026-12-11 — centered Classic type buttons
+
+- Centers the Kill/Loot/% selector under the Classic preview nameplate.
+- Verified live on Classic Era 1.15.9.71313.
+
 # v2.2.1 - 2026-12-11 — Classic preview label fit
 
 - Classic Era now shows the full Kill/Loot/% type labels inside the preview banner.
