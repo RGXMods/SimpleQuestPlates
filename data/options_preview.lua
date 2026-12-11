@@ -39,7 +39,8 @@ function SQP:CreatePreviewSection(parent)
     -- Keep the type buttons inside the banner strip, above the tab row.
     -- Anchoring to the tab divider put them underneath the tab chrome on
     -- Classic clients, clipping the labels.
-    killTypeBtn:SetPoint("BOTTOMLEFT", previewFrame, "BOTTOMLEFT", 8, -20)
+    -- Center the full 128px group (46 + 4 + 46 + 4 + 28) in the banner.
+    killTypeBtn:SetPoint("BOTTOM", previewFrame, "BOTTOM", -41, -20)
     lootTypeBtn:SetPoint("LEFT", killTypeBtn, "RIGHT", 4, 0)
     pctTypeBtn:SetPoint("LEFT",  lootTypeBtn, "RIGHT", 4, 0)
 
