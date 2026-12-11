@@ -1,3 +1,8 @@
+# v2.2.1 - 2026-12-11 — Classic preview label fit
+
+- Classic Era now shows the full Kill/Loot/% type labels inside the preview banner.
+- Verified live on Classic Era 1.15.9.71313.
+
 # v2.2.0 - 2026-12-10 — one package for Retail, Forever and Classic
 
 - `SimpleQuestPlates.toc` now advertises Retail, Forever, Classic Era, Anniversary/TBC and Mists.
