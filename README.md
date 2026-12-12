@@ -31,7 +31,7 @@
 [![GitHub repo size](https://img.shields.io/github/repo-size/RGXMods/SimpleQuestPlates?style=flat-square&logo=github)](https://github.com/RGXMods/SimpleQuestPlates)
 
 <!-- Platform Badges -->
-[![CurseForge](https://img.shields.io/badge/CurseForge-Downloads-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/wow/addons/simple-quest-plates)
+[![CurseForge](https://img.shields.io/badge/CurseForge-Downloads-orange?style=flat-square&logo=curseforge)](https://www.curseforge.com/wow/addons/simplequestplates)
 [![Wago](https://img.shields.io/badge/Wago.io-Downloads-brown?style=flat-square&logo=wago)](https://addons.wago.io/addons/simplequestplates)
 
 <!-- WoW Compatibility -->
@@ -218,7 +218,7 @@ and approves stable publication. See the
 ## <span style="color:#ff6b6b">Installation</span>
 
 1. **<span style="color:#2dc26b">Download</span>** <span style="color:#e67e23">from your preferred platform</span><span style="color:#3598db">:</span>
-   - [<span style="color:#ff6b6b">CurseForge</span>](https://www.curseforge.com/wow/addons/simple-quest-plates)
+   - [<span style="color:#ff6b6b">CurseForge</span>](https://www.curseforge.com/wow/addons/simplequestplates)
    - [<span style="color:#b96ad9">Wago.io</span>](https://addons.wago.io/addons/simplequestplates)
    - [<span style="color:#24292e">GitHub</span>](https://github.com/RGXMods/SimpleQuestPlates/releases)
 
