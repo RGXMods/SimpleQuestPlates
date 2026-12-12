@@ -260,18 +260,17 @@ do
 end
 
 -- ---------------------------------------------------------------------------
--- 5. Legacy migration (data/events.lua:30-38): SQPForeverSettings seeds
+-- 5. Legacy migration (data/events.lua): SQPForeverSettings seeds
 --    SQPSettings only when the Forever file exists with profile data and
---    the current settings are empty; the migration source stays read-only.
+--    the current install has never saved settings; the migration source
+--    stays read-only.
 --
---    Real-load fidelity note: at ADDON_LOADED the global replaced by the
---    client is a *fresh, empty* table (the client serializes the in-memory
---    database only at logout, and a fresh install has no saved file), not
---    the default-filled table NewDatabase built at chunk time. The
---    events.lua migration condition (`next(current) == nil`) matches that
---    client reality; the default-filled in-memory table the pre-fix code
---    compared against was exactly the mutable-default aliasing bug this
---    issue ports away from. The test models the real client load.
+--    Real-load fidelity: NewDatabase runs at chunk load and fills the
+--    constructed Default profile; the client only replaces SQPSettings when
+--    the SavedVariables file itself carries it. A file that never wrote
+--    SQPSettings therefore leaves the *constructed, default-filled* store
+--    in the global at ADDON_LOADED, so the guard tests identity with the
+--    constructed store (or a nil global), not emptiness.
 -- ---------------------------------------------------------------------------
 do
     local DEFAULTS = require("sqp_defaults")
@@ -284,33 +283,79 @@ do
     local db = NewSQPDatabase(DEFAULTS)
     local S = db.global
 
-    -- Client hands SQP a fresh empty table at ADDON_LOADED (fresh install,
-    -- nothing was ever saved). NewDatabase's chunk-time table is discarded
-    -- wholesale, exactly as Adopt()'s design comment states.
-    _G.SQPSettings = {}
+    -- Client load with no saved SQPSettings: the constructor's store stays
+    -- in place and already carries defaults.
+    local constructed = _G.SQPSettings
+    check(constructed == db._raw, "5: constructor store is in place before ADDON_LOADED")
+    check(next(constructed) ~= nil, "5: constructor store is not empty at ADDON_LOADED")
 
     -- events.lua ADDON_LOADED migration logic, verbatim.
-    local forever = _G.SQPForeverSettings
     local current = _G.SQPSettings
+    local noSavedSettings = current == nil or current == db._raw
+    local forever = _G.SQPForeverSettings
+    local function CopySettings(value)
+        if type(value) ~= "table" then return value end
+        local copy = {}
+        for key, entry in pairs(value) do copy[key] = CopySettings(entry) end
+        return copy
+    end
     if type(forever) == "table" and type(forever.profiles) == "table"
-        and (type(current) ~= "table" or next(current) == nil) then
-        _G.SQPSettings = forever
+        and noSavedSettings then
+        _G.SQPSettings = CopySettings(forever)
         if type(_G.SQPSettings.currentProfile) ~= "string" or _G.SQPSettings.currentProfile == "" then
             _G.SQPSettings.currentProfile = "Default"
         end
     end
-    check(_G.SQPSettings == forever, "5: migration should seed SQPSettings from the Forever file")
+    check(_G.SQPSettings ~= forever, "5: the adopted copy must not alias the legacy global")
+    check(_G.SQPSettings.profiles.Default.scale == 0.9, "5: migration should seed SQPSettings from the Forever file")
     check(db:Adopt() == true, "5: Adopt should bind the migrated Forever table")
     check(S.enabled == false, "5: migrated Forever explicit false must survive adoption")
     check(S.scale == 0.9, "5: migrated Forever scale must survive adoption")
     check(S.kept == "forever", "5: migrated Forever extra value must survive adoption")
 
-    -- Migration source must stay untouched (read-only legacy source).
+    -- Migration source must stay an untouched snapshot.
     check(_G.SQPForeverSettings.profiles.Default.kept == "forever",
-        "5: SQPForeverSettings must remain unmodified as the read-only migration source")
+        "5: SQPForeverSettings must keep its migrated values")
+    check(_G.SQPForeverSettings.profiles.Default.flatAdopted == nil
+        and _G.SQPForeverSettings.flatAdopted == nil,
+        "5: adoption must not write database structure into the legacy source")
 
     _G.SQPSettings = nil
     _G.SQPForeverSettings = nil
+end
+
+-- ---------------------------------------------------------------------------
+-- 5b. A file that already carries SQPSettings must never be replaced by a
+--     legacy file that is still declared in the TOC.
+-- ---------------------------------------------------------------------------
+do
+    local DEFAULTS = require("sqp_defaults")
+    _G.SQPSettings = nil
+    _G.SQPClassicSettings = {
+        profiles = { Default = { scale = 1.35, kept = "classic" } },
+        currentProfile = "Default",
+    }
+
+    local db = NewSQPDatabase(DEFAULTS)
+    -- Client deserializes a real SQPSettings table from the same file.
+    local saved = { profiles = { Default = { scale = 1.2, kept = "current" } }, activeProfile = "Default" }
+    _G.SQPSettings = saved
+
+    -- events.lua ADDON_LOADED migration logic, verbatim.
+    local current = _G.SQPSettings
+    local noSavedSettings = current == nil or current == db._raw
+    local classic = _G.SQPClassicSettings
+    if type(classic) == "table" and type(classic.profiles) == "table"
+        and noSavedSettings then
+        _G.SQPSettings = classic
+    end
+    check(_G.SQPSettings == saved, "5b: saved settings must not be replaced by a legacy file")
+    check(db:Adopt() == true, "5b: Adopt should bind the saved table")
+    check(db.global.scale == 1.2, "5b: the saved scale must survive adoption")
+    check(db.global.kept == "current", "5b: the saved value must survive adoption")
+
+    _G.SQPSettings = nil
+    _G.SQPClassicSettings = nil
 end
 
 -- Old settings-view aliases must not turn the framework's raw owner into a
