@@ -18,7 +18,9 @@ assert(toc:find("SQPClassicSettings", 1, true), "Classic saved data stays declar
 local events = read("data/events.lua")
 assert(events:find("AdoptLegacy(_G.SQPForeverSettings)", 1, true), "Forever data is adopted")
 assert(events:find("AdoptLegacy(_G.SQPClassicSettings)", 1, true), "Classic data is adopted")
-assert(events:find("next(_G.SQPSettings) == nil", 1, true), "migration only seeds an empty install")
+assert(events:find("local noSavedSettings = current == nil", 1, true), "migration seeds only a never-saved install")
+assert(events:find("current == SQP.db._raw", 1, true), "the constructed store counts as never saved")
+assert(not events:find("next(_G.SQPSettings) == nil", 1, true), "emptiness can never hold after construction")
 
 local compat = read("data/compat.lua")
 assert(compat:find("local isClassic", 1, true), "Classic compatibility paths remain")

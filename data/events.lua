@@ -28,9 +28,18 @@ function SQP:ADDON_LOADED(addon)
     -- never wrote SQPSettings but the Forever file still exists with profile
     -- data, seed from it before the framework adopts the loaded table.
     local current = _G.SQPSettings
+    -- This runs before db:Adopt(). The database is constructed at chunk load
+    -- (data/core.lua), before the client deserializes SavedVariables, and
+    -- NewDatabase fills the constructed Default profile with defaults. When
+    -- the file carries no SQPSettings the client leaves that constructed
+    -- store in the global, so "nothing was saved" is identity with the
+    -- constructed store (or an absent global) -- never emptiness, which the
+    -- constructor already defeats.
+    local noSavedSettings = current == nil
+        or (SQP.db ~= nil and current == SQP.db._raw)
     local function AdoptLegacy(candidate)
         if type(candidate) == "table" and type(candidate.profiles) == "table"
-            and (type(_G.SQPSettings) ~= "table" or next(_G.SQPSettings) == nil) then
+            and noSavedSettings then
             _G.SQPSettings = candidate
             if type(_G.SQPSettings.currentProfile) ~= "string" or _G.SQPSettings.currentProfile == "" then
                 _G.SQPSettings.currentProfile = "Default"
