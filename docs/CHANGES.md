@@ -1,3 +1,9 @@
+# v2.2.3 - 2026-12-12 — legacy saved data actually migrates
+
+- Returning Forever/Classic players now get their old settings back: the migration guard compared against a database the framework had already filled with defaults, so it never seeded a real install.
+- The adopted settings are copied, so the legacy `SQPForeverSettings`/`SQPClassicSettings` block stays an untouched snapshot instead of aliasing live settings.
+- Verified live on Burning Crusade Anniversary 2.5.6.71321: a legacy-only file migrates `scale = 1.35` into `SQPSettings` and the legacy block is preserved.
+
 # v2.2.2 - 2026-12-11 — centered Classic type buttons
 
 - Centers the Kill/Loot/% selector under the Classic preview nameplate.
