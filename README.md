@@ -195,7 +195,7 @@ _<span style="color:#ff6b6b">Want to help translate?</span> <span style="color:#
 
 | WoW Version | Interface | Status |
 |-------------|-----------|--------|
-| **Retail Midnight** | `120105` | Fully Supported |
+| **Retail Midnight** | `120107`, `120105` | Fully Supported |
 | **WoW Forever Beta (1.60.1.71346)** | `16001` | Fully Supported in the same package |
 | **Classic Era** | `11509` | Same package; client compatibility gated at runtime |
 | **Anniversary / TBC Classic** | `20506` | Same package; client compatibility gated at runtime |
