@@ -37,10 +37,19 @@ function SQP:ADDON_LOADED(addon)
     -- constructor already defeats.
     local noSavedSettings = current == nil
         or (SQP.db ~= nil and current == SQP.db._raw)
+    -- The adopted table becomes the live database in place (Adopt rebinds and
+    -- migration writes flatAdopted/structure into it), so copy it: the legacy
+    -- global must stay a read-only snapshot of the old file.
+    local function CopySettings(value)
+        if type(value) ~= "table" then return value end
+        local copy = {}
+        for key, entry in pairs(value) do copy[key] = CopySettings(entry) end
+        return copy
+    end
     local function AdoptLegacy(candidate)
         if type(candidate) == "table" and type(candidate.profiles) == "table"
             and noSavedSettings then
-            _G.SQPSettings = candidate
+            _G.SQPSettings = CopySettings(candidate)
             if type(_G.SQPSettings.currentProfile) ~= "string" or _G.SQPSettings.currentProfile == "" then
                 _G.SQPSettings.currentProfile = "Default"
             end

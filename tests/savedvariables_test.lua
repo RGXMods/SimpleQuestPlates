@@ -293,22 +293,32 @@ do
     local current = _G.SQPSettings
     local noSavedSettings = current == nil or current == db._raw
     local forever = _G.SQPForeverSettings
+    local function CopySettings(value)
+        if type(value) ~= "table" then return value end
+        local copy = {}
+        for key, entry in pairs(value) do copy[key] = CopySettings(entry) end
+        return copy
+    end
     if type(forever) == "table" and type(forever.profiles) == "table"
         and noSavedSettings then
-        _G.SQPSettings = forever
+        _G.SQPSettings = CopySettings(forever)
         if type(_G.SQPSettings.currentProfile) ~= "string" or _G.SQPSettings.currentProfile == "" then
             _G.SQPSettings.currentProfile = "Default"
         end
     end
-    check(_G.SQPSettings == forever, "5: migration should seed SQPSettings from the Forever file")
+    check(_G.SQPSettings ~= forever, "5: the adopted copy must not alias the legacy global")
+    check(_G.SQPSettings.profiles.Default.scale == 0.9, "5: migration should seed SQPSettings from the Forever file")
     check(db:Adopt() == true, "5: Adopt should bind the migrated Forever table")
     check(S.enabled == false, "5: migrated Forever explicit false must survive adoption")
     check(S.scale == 0.9, "5: migrated Forever scale must survive adoption")
     check(S.kept == "forever", "5: migrated Forever extra value must survive adoption")
 
-    -- Migration source must stay untouched (read-only legacy source).
+    -- Migration source must stay an untouched snapshot.
     check(_G.SQPForeverSettings.profiles.Default.kept == "forever",
-        "5: SQPForeverSettings must remain unmodified as the read-only migration source")
+        "5: SQPForeverSettings must keep its migrated values")
+    check(_G.SQPForeverSettings.profiles.Default.flatAdopted == nil
+        and _G.SQPForeverSettings.flatAdopted == nil,
+        "5: adoption must not write database structure into the legacy source")
 
     _G.SQPSettings = nil
     _G.SQPForeverSettings = nil
