@@ -1,3 +1,8 @@
+# v2.2.4 - 2026-12-13 — options pages share the framework grid
+
+- Custom SQP pages now use the same 14px page inset and 14px column gutter as framework-built RGX pages, so cards and the page header line up with BLU and RGX-Hello instead of running to the panel edge.
+- Verified live on WoW Forever 1.60.1.71346 against BLU 9.1.10 and RGX-Hello 1.8.42.
+
 # v2.2.3 - 2026-12-12 — legacy saved data actually migrates
 
 - Returning Forever/Classic players now get their old settings back: the migration guard compared against a database the framework had already filled with defaults, so it never seeded a real install.
