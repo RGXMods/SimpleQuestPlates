@@ -603,7 +603,7 @@ end
 -- Plain columns; CreateCard supplies the only section border.
 function SQP:CreateOptionColumns(content, colWidth, gap, titles)
     local UI = assert(_G.RGXUI, "SQP: RGXUI unavailable")
-    return UI:CreateColumns(content, 2, { colWidth = colWidth, gap = gap or 8, titles = titles, card = false })
+    return UI:CreateColumns(content, 2, { colWidth = colWidth, gap = gap or 14, titles = titles, card = false })
 end
 
 -- Section card with optional above-chaining; built on the framework section
