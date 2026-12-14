@@ -1,3 +1,7 @@
+# SimpleQuestPlates v2.2.5 - 2026-12-13
+
+- Use the same section headers as BLU, with leading icons, aligned titles and theme-aware card bands.
+
 # v2.2.4 - 2026-12-13 — options pages share the framework grid
 
 - Custom SQP pages now use the same 14px page inset and 14px column gutter as framework-built RGX pages, so cards and the page header line up with BLU and RGX-Hello instead of running to the panel edge.
