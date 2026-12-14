@@ -1,3 +1,7 @@
+# SimpleQuestPlates v2.2.6 - 2026-12-13
+
+- Match BLU’s 8px column gutter and use Framework 2.28.4 for the native header band.
+
 # SimpleQuestPlates v2.2.5 - 2026-12-13
 
 - Use the same section headers as BLU, with leading icons, aligned titles and theme-aware card bands.
